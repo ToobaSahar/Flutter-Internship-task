@@ -1,47 +1,50 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility that Flutter provides. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:day35/pages/start.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-// Import the main.dart file
+
+import 'package:cleaner/pages/Screen1.dart'; // update with actual path
+import 'package:cleaner/pages/Screen2.dart'; // update with actual path
+import 'package:cleaner/pages/Screen3.dart'; // update with actual path
 
 void main() {
-  // Smoke test for StartPage
-  testWidgets('StartPage smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(MaterialApp(
-      home: StartPage(),
+  // Smoke test for WelcomePage
+  testWidgets('WelcomePage renders correctly', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: WelcomePage(),
     ));
-    expect(find.byType(StartPage), findsOneWidget);
+    expect(find.byType(WelcomePage), findsOneWidget);
+    expect(find.text("Welcome"), findsOneWidget); // update text if needed
   });
 
-  // Counter increment test (as in your original test)
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build your app and trigger a frame.
+  // Smoke test for StorageBoostPage
+  testWidgets('StorageBoostPage renders correctly', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: StorageBoostPage(),
+    ));
+    expect(find.byType(StorageBoostPage), findsOneWidget);
+    expect(find.text("Storage Boost"), findsOneWidget); // update text if needed
+  });
+
+  // Smoke test for EliminateDuplicatesPage
+  testWidgets('EliminateDuplicatesPage renders correctly', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: EliminateDuplicatesPage(),
+    ));
+    expect(find.byType(EliminateDuplicatesPage), findsOneWidget);
+    expect(find.text("Eliminate Duplicates"), findsOneWidget); // update text if needed
+  });
+
+  // Navigation test from StorageBoostPage to EliminateDuplicatesPage
+  testWidgets('Next button navigates to EliminateDuplicatesPage from StorageBoostPage', (WidgetTester tester) async {
     await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: Center(child: Text('0')),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {},
-          child: Icon(Icons.add),
-        ),
-      ),
+      home: StorageBoostPage(),
     ));
 
-    // Verify that the counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Tap on the "Next" button
+    await tester.tap(find.text('Next')); // Make sure the button is labeled 'Next'
+    await tester.pumpAndSettle(); // wait for animation/navigation
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify the counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Expect EliminateDuplicatesPage to appear
+    expect(find.byType(EliminateDuplicatesPage), findsOneWidget);
+    expect(find.text("Eliminate Duplicates"), findsOneWidget); // update text if needed
   });
 }

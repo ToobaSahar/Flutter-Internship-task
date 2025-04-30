@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.day35">
+    package="com.example.cleaner">
    <application
-        android:label="day35"
+        android:label="cleaner"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
