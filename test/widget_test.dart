@@ -1,50 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:cleaner/pages/Screen1.dart'; // update with actual path
-import 'package:cleaner/pages/Screen2.dart'; // update with actual path
-import 'package:cleaner/pages/Screen3.dart'; // update with actual path
+import 'package:taskapp/pages/login_screen.dart';
+import 'package:taskapp/pages/dashboard_screen.dart';
+import 'package:taskapp/pages/page2.dart';
+import 'package:taskapp/pages/page3.dart';
+import 'package:taskapp/pages/page4.dart';
 
 void main() {
-  // Smoke test for WelcomePage
-  testWidgets('WelcomePage renders correctly', (WidgetTester tester) async {
+  // Smoke test for LoginScreen
+  testWidgets('LoginScreen renders correctly', (WidgetTester tester) async {
     await tester.pumpWidget(const MaterialApp(
-      home: WelcomePage(),
+      home: LoginScreen(),
     ));
-    expect(find.byType(WelcomePage), findsOneWidget);
-    expect(find.text("Welcome"), findsOneWidget); // update text if needed
+
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.textContaining('Google'), findsOneWidget); // Adjust if you use a different label
   });
 
-  // Smoke test for StorageBoostPage
-  testWidgets('StorageBoostPage renders correctly', (WidgetTester tester) async {
+  // Smoke test for DashboardScreen
+  testWidgets('DashboardScreen renders and shows BottomNavigationBar', (WidgetTester tester) async {
     await tester.pumpWidget(const MaterialApp(
-      home: StorageBoostPage(),
+      home: DashboardScreen(),
     ));
-    expect(find.byType(StorageBoostPage), findsOneWidget);
-    expect(find.text("Storage Boost"), findsOneWidget); // update text if needed
+
+    expect(find.byType(DashboardScreen), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+    expect(find.byIcon(Icons.article), findsOneWidget); // Posts tab icon
   });
 
-  // Smoke test for EliminateDuplicatesPage
-  testWidgets('EliminateDuplicatesPage renders correctly', (WidgetTester tester) async {
+  // Static Pages render test
+  testWidgets('Page2Screen renders correctly', (WidgetTester tester) async {
     await tester.pumpWidget(const MaterialApp(
-      home: EliminateDuplicatesPage(),
+      home: Page2Screen(),
     ));
-    expect(find.byType(EliminateDuplicatesPage), findsOneWidget);
-    expect(find.text("Eliminate Duplicates"), findsOneWidget); // update text if needed
+    expect(find.textContaining('Page 2'), findsOneWidget);
   });
 
-  // Navigation test from StorageBoostPage to EliminateDuplicatesPage
-  testWidgets('Next button navigates to EliminateDuplicatesPage from StorageBoostPage', (WidgetTester tester) async {
-    await tester.pumpWidget(MaterialApp(
-      home: StorageBoostPage(),
+  testWidgets('Page3Screen renders correctly', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Page3Screen(),
     ));
+    expect(find.textContaining('Page 3'), findsOneWidget);
+  });
 
-    // Tap on the "Next" button
-    await tester.tap(find.text('Next')); // Make sure the button is labeled 'Next'
-    await tester.pumpAndSettle(); // wait for animation/navigation
-
-    // Expect EliminateDuplicatesPage to appear
-    expect(find.byType(EliminateDuplicatesPage), findsOneWidget);
-    expect(find.text("Eliminate Duplicates"), findsOneWidget); // update text if needed
+  testWidgets('Page4Screen renders correctly', (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Page4Screen(),
+    ));
+    expect(find.textContaining('Page 4'), findsOneWidget);
   });
 }
